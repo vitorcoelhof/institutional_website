@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Instagram } from 'lucide-react'
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -46,9 +46,15 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-            <Link href="/contato" className="btn-primary text-sm py-2 px-5">
-              Fale Conosco
-            </Link>
+            <a
+              href="https://www.instagram.com/empresa"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="text-gray-300 hover:text-secondary transition-colors duration-200"
+            >
+              <Instagram size={20} />
+            </a>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -78,13 +84,15 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/contato"
+            <a
+              href="https://www.instagram.com/empresa"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="btn-primary text-sm py-2 px-5 mt-2 block text-center"
+              className="flex items-center gap-2 py-2 px-2 text-sm font-medium text-gray-300 hover:text-secondary transition-colors duration-200"
             >
-              Fale Conosco
-            </Link>
+              <Instagram size={16} /> Instagram
+            </a>
           </nav>
         )}
       </div>
